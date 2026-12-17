@@ -1,0 +1,35 @@
+@import 'tailwindcss';
+:root{font:14px "Inter Variable",sans-serif;color:#1e2738;--line:#dfe4ea;--accent:#5742d7;--paper:#fff;--soft:#f6f7fa;--muted:#667185;background:var(--paper)}
+button,a,.brand,header,.row{display:flex;align-items:center;gap:9px}
+button,a{font-weight:550;cursor:pointer;border-radius:8px;transition:background .15s;min-width:0}
+button{justify-content:center;padding:9px 13px;border:1px solid var(--line);background:var(--paper)}
+button:hover,a:hover{background:var(--soft)}
+button:disabled{opacity:.55;cursor:wait}
+button.primary,.primary:hover{background:var(--accent);color:white;border-color:transparent}
+.primary:hover{filter:brightness(1.12)}
+button.plain{border-color:transparent;background:transparent}
+.plain:hover{color:var(--accent)}
+svg{width:18px;height:18px;flex-shrink:0}
+h1,.brand{font-weight:700;letter-spacing:-.045em;font-size:26px}
+.brand{font-size:20px}
+.brand svg{color:var(--accent);width:29px;height:29px}
+h2{font-weight:650;font-size:16px}
+input,textarea,select{width:100%;border:1px solid var(--line);border-radius:7px;background:var(--paper);color:inherit;padding:10px;font-weight:400}
+:focus-visible{outline:2px solid #8072ee;outline-offset:2px}
+label{display:grid;gap:6px;font-weight:550;font-size:13px;margin:16px 0}
+.auth{min-height:100dvh;display:grid;place-items:center;background-color:var(--soft);background-image:radial-gradient(#84859b44 1px,transparent 1px);background-size:20px 20px}
+.panel{width:min(94vw,410px);background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:36px;box-shadow:0 15px 40px #302b5e0c}
+.auth h1{margin:28px 0 22px}.auth button{margin-top:10px}
+[role=alert]{color:#bd2945;overflow-wrap:anywhere}
+.shell{display:flex;min-height:100dvh}
+.nav{display:flex;flex-direction:column;gap:6px;padding:24px 18px 18px;width:220px;background:var(--soft);border-right:1px solid var(--line)}
+.nav .brand{margin:0 10px 34px}
+.nav a,.nav button,.nav div{padding:11px;color:var(--muted);justify-content:start;overflow-wrap:anywhere}
+.nav a.active,.nav a:hover{background:#7355f015;color:var(--accent)}
+.content{width:min(100%,1080px);margin:0 auto;padding:50px 5%;min-width:0}
+header,.row{justify-content:space-between;flex-wrap:wrap}
+header{margin-bottom:32px}
+.row{border-bottom:1px solid var(--line);padding:18px 0;overflow-wrap:anywhere}
+.row span,.empty{color:var(--muted);font-size:13px}
+.empty{padding:45px 0;text-align:center}
+@media(max-width:720px){.shell{display:block}.nav{flex-direction:row;overflow:auto;width:100%;padding:10px;white-space:nowrap}.nav .brand{margin:0}.nav div{display:none}.nav a,.nav button{flex-shrink:0}.content{padding:24px 14px}}

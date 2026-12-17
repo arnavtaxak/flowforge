@@ -7,3 +7,7 @@ Cloned public main at 0316cb4. Only README.md existed. No AGENTS.md. Git 2.55, P
 ## 1 · Foundation
 
 After 85e6319, added backend models, baseline migration, health routes, frontend build, scripts/setup.py and Compose. npm run build passed, one pytest passed, all four services healthy with docker compose up --build -d --wait and alembic check found no drift. Frontend is a shell.
+
+## 2 · Accounts and workflows
+
+After 3caa1ce, added core/auth, schemas, accounts and workflows routers, auth and Home components, API client and tests. python -m pytest passed 3 tests including expiry and isolation. npm run lint, test (1) and build passed. Draft editing follows.

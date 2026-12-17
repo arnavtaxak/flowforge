@@ -24,3 +24,11 @@ def ready():
     except Exception:
         raise HTTPException(503, "Storage unavailable")
     return {"status": "ready"}
+
+
+from app.api.routes import accounts  # noqa: E402
+
+app.include_router(accounts.router, prefix=prefix)
+from app.api.routes import workflows  # noqa: E402
+
+app.include_router(workflows.router, prefix=prefix)

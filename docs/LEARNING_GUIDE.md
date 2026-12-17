@@ -5,3 +5,7 @@ Start with a manual trigger, transform and output. Trace a value from the editor
 ## 1 · Foundation
 
 A migration is a versioned schema change. Compare backend/app/models/entities.py with migrations/versions. Alembic orders tables before foreign keys. A health check asks whether Python responds. Readiness also checks the database and broker. Why would a healthy process be unready?
+
+## 2 · Accounts and workflows
+
+Trace frontend/src/features/auth/Login through services/api to backend/app/api/routes/accounts. A JWT could avoid a lookup but complicates logout. core/auth.owned filters by owner and ID together. Why is an unguessable UUID alone insufficient?

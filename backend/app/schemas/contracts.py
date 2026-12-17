@@ -1,0 +1,85 @@
+from typing import Annotated, Literal
+from pydantic import (
+    BaseModel,
+    ConfigDict,
+    Field,
+    EmailStr,
+    JsonValue,
+    StringConstraints,
+)
+from datetime import datetime
+
+
+class Strict(BaseModel):
+    model_config = ConfigDict(extra="forbid", allow_inf_nan=False)
+
+
+Name = Annotated[
+    str, StringConstraints(strip_whitespace=True, min_length=1, max_length=120)
+]
+Id = Annotated[str, StringConstraints(pattern=r"^[A-Za-z0-9_-]{1,80}$")]
+
+
+class SignIn(Strict):
+    email: EmailStr
+    password: str = Field(min_length=10, max_length=128)
+
+
+class Register(SignIn):
+    display_name: str = Field(min_length=1, max_length=80, pattern=r"\S")
+
+
+class Profile(BaseModel):
+    id: str
+    email: str
+    display_name: str
+
+
+class Position(Strict):
+    x: float
+    y: float
+
+
+class Data(Strict):
+    label: Name
+    config: dict[str, JsonValue] = {}
+
+
+class Node(Strict):
+    id: Id
+    type: Id
+    position: Position
+    data: Data
+
+
+class Edge(Strict):
+    id: Id
+    source: Id
+    target: Id
+    sourceHandle: str | None = None
+
+
+class Graph(Strict):
+    schemaVersion: Literal[1]
+    nodes: list[Node] = Field(max_length=500)
+    edges: list[Edge] = Field(max_length=2000)
+
+
+class CreateFlow(Strict):
+    name: Name
+    description: str = Field(default="", max_length=2000)
+    draft_definition: Graph = Graph(schemaVersion=1, nodes=[], edges=[])
+
+
+class PatchFlow(Strict):
+    name: Name | None = None
+    description: str | None = Field(default=None, max_length=2000)
+    draft_definition: Graph | None = None
+
+
+class WorkflowView(CreateFlow):
+    model_config = ConfigDict(from_attributes=True)
+    id: str
+    updated_at: datetime
+    is_active: bool
+    active_version_id: str | None
