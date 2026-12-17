@@ -9,3 +9,7 @@ A migration is a versioned schema change. Compare backend/app/models/entities.py
 ## 2 · Accounts and workflows
 
 Trace frontend/src/features/auth/Login through services/api to backend/app/api/routes/accounts. A JWT could avoid a lookup but complicates logout. core/auth.owned filters by owner and ID together. Why is an unguessable UUID alone insufficient?
+
+## 3 · Visual editor
+
+Drag a block in features/editor/Editor.tsx. React Flow sends changes to stores/editor.ts. Zustand owns the in-memory draft. TanStack Query handles saved data. Why strip selection and measured widths from a snapshot?

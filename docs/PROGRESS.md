@@ -11,3 +11,7 @@ After 85e6319, added backend models, baseline migration, health routes, frontend
 ## 2 · Accounts and workflows
 
 After 3caa1ce, added core/auth, schemas, accounts and workflows routers, auth and Home components, API client and tests. python -m pytest passed 3 tests including expiry and isolation. npm run lint, test (1) and build passed. Draft editing follows.
+
+## 3 · Visual editor
+
+After 3460c0e, added editor catalog, canvas, settings, Zustand store and editor test. npm run lint, tsc --noEmit and both Vitest tests passed. Server execution and full browser checks follow.

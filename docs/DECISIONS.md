@@ -11,3 +11,7 @@ Add the active-version foreign key after both tables exist. Keep PostgreSQL and 
 ## 2 · Accounts and workflows
 
 Use Argon2id for slow password checks. Random, high entropy session tokens need only a SHA-256 lookup digest. Session storage limits sign-in to this tab.
+
+## 3 · Visual editor
+
+Persist domain fields only. Preserve node IDs across layout and label changes.
