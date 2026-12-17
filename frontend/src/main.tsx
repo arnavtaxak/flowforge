@@ -5,13 +5,16 @@ import { cache } from "./services/api";
 import { Login } from "./features/auth/Login";
 import { Vault } from "./features/credentials/Vault";
 import { Runs } from "./features/executions/Runs";
-import { Editor } from "./features/editor/Editor";
+import { lazy, Suspense } from "react";
 import { Shell, Home } from "./pages/Home";
 import "@fontsource-variable/inter";
 import "./style.css";
 import { Templates, Preferences } from "./pages/Library";
 document.documentElement.dataset.theme =
   localStorage.getItem("theme") || "light";
+const Editor = lazy(async () => ({
+  default: (await import("./features/editor/Editor")).Editor,
+}));
 const authenticated = !!sessionStorage.getItem("session");
 createRoot(document.getElementById("root")!).render(
   <QueryClientProvider client={cache}>
@@ -27,7 +30,15 @@ createRoot(document.getElementById("root")!).render(
         </Route>
         <Route
           path="/editor/:id"
-          element={authenticated ? <Editor /> : <Navigate to="/login" />}
+          element={
+            authenticated ? (
+              <Suspense fallback={<p>Loading editor…</p>}>
+                <Editor />
+              </Suspense>
+            ) : (
+              <Navigate to="/login" />
+            )
+          }
         />
         <Route path="*" element={<Navigate to="/" />} />
       </Routes>

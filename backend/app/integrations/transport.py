@@ -19,6 +19,7 @@ def public_address(host, port):
     # Restrict initial connector to public IPv4 to exclude IPv6 transition mechanisms.
     if not addresses or any(
         not ip.is_global
+        or str(ip) == "168.63.129.16"
         or ip.is_multicast
         or ip.is_reserved
         or ip.version == 6

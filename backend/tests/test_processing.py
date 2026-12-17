@@ -40,6 +40,7 @@ def test_branches(value, active, inactive):
     [
         "http://127.0.0.1/",
         "http://169.254.169.254/",
+        "http://168.63.129.16/",
         "file:///tmp",
         "http://10.2.3.4",
         "http://[::1]/",

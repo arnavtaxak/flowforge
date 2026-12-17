@@ -78,3 +78,14 @@ def test_publish(client):
     assert client.post(path + "/validate").json()["order"] == list("tabm")
     assert client.post(path + "/publish").status_code == 201
     assert len(client.get(path + "/versions").json()) == 1
+
+
+def test_unknown_node_cannot_break_editor(client):
+    signup(client)
+    draft = graph([node("bad", "unknown")], [])
+    assert (
+        client.post(
+            "workflows", json=dict(name="Invalid", draft_definition=draft)
+        ).status_code
+        == 422
+    )

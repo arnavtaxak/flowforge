@@ -53,6 +53,13 @@ class Request(Strict):
     query: dict[str, str] = {}
     body: JsonValue = None
 
+    @field_validator("url")
+    @classmethod
+    def check_url(cls, url):
+        if not url.startswith(("https://", "http://", "{{")):
+            raise ValueError("Use HTTP or HTTPS.")
+        return url
+
     @field_validator("headers")
     @classmethod
     def headers_allowed(cls, headers):

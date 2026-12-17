@@ -2,6 +2,7 @@ from datetime import datetime
 from typing import Annotated, Literal
 
 from pydantic import (
+    AfterValidator,
     BaseModel,
     ConfigDict,
     EmailStr,
@@ -81,16 +82,31 @@ class Graph(Strict):
     edges: list[Edge] = Field(max_length=2000)
 
 
+def editable(graph: Graph):
+    # Drafts can be incomplete, but must be renderable in the editor.
+    from app.engine.nodes.config import schemas
+
+    seen = set()
+    for node in graph.nodes:
+        if node.type not in schemas or node.id in seen:
+            raise ValueError("Unknown node type or duplicate node ID.")
+        seen.add(node.id)
+    return graph
+
+
+Draft = Annotated[Graph, AfterValidator(editable)]
+
+
 class CreateFlow(Strict):
     name: Name
     description: str = Field(default="", max_length=2000)
-    draft_definition: Graph = Graph(schemaVersion=1, nodes=[], edges=[])
+    draft_definition: Draft = Graph(schemaVersion=1, nodes=[], edges=[])
 
 
 class PatchFlow(Strict):
     name: Name | None = None
     description: str | None = Field(default=None, max_length=2000)
-    draft_definition: Graph | None = None
+    draft_definition: Draft | None = None
 
 
 class WorkflowView(CreateFlow):

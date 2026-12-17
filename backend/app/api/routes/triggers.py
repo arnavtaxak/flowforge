@@ -75,11 +75,8 @@ def hook(
     ):
         raise HTTPException(404, "Unknown webhook")
     flow = db.get(Workflow, entry.workflow_id, with_for_update=True)
-    if (
-        not flow
-        or not flow.is_active
-        or not db.get(Webhook, entry.id, populate_existing=True).enabled
-    ):
+    current = db.get(Webhook, entry.id, populate_existing=True)
+    if not flow or not flow.is_active or not current or not current.enabled:
         raise HTTPException(404, "Inactive webhook")
     payload = {"body": body, "query": dict(request.query_params)}
     return submit(
