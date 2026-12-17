@@ -19,3 +19,7 @@ After 3460c0e, added editor catalog, canvas, settings, Zustand store and editor 
 ## 4 · Graph validation
 
 After 5b97cb9, added graph/plan.py, nodes/config.py, versions router and service, test_graph.py. 16 pytest cases passed including cycles, bad handles and publishing. Runtime values still need resolution.
+
+## 5 · Data flow
+
+After 88fb627, added engine/context, registry, executor and basic nodes. 24 pytest cases passed. test_engine checks typed mapping, missing references, invalid expressions and failed steps. Runs are still in-process.

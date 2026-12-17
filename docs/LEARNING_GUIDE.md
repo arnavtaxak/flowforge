@@ -17,3 +17,7 @@ Drag a block in features/editor/Editor.tsx. React Flow sends changes to stores/e
 ## 4 · Graph validation
 
 In graph/plan.py count unmet inputs. Queue every zero, remove one node, decrement each successor and enqueue new zeros. An empty queue with vertices left means a cycle. Each vertex enters once and each edge is visited once, O(V + E). Why separately track reachable IDs when disconnected sources can also enter the queue?
+
+## 5 · Data flow
+
+Read Context.lookup in engine/context/values.py. It walks JSON keys and list indexes only. A standalone token can carry an object. Surrounding text requires scalar values. In executor/run.py, a registry replaces a growing switch statement. Why should an input containing braces never be evaluated a second time?

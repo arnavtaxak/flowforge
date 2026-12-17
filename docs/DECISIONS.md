@@ -19,3 +19,7 @@ Persist domain fields only. Preserve node IDs across layout and label changes.
 ## 4 · Graph validation
 
 Save incomplete drafts, validate on publish and again at execution. Serialize version numbering under a row lock.
+
+## 5 · Data flow
+
+Use synchronous node functions in Celery processes and resolve only declared dynamic fields. Credentials and trigger payloads stay literal.
