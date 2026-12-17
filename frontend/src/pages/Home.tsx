@@ -1,6 +1,6 @@
 import {useQuery} from '@tanstack/react-query'
 import {Link,useNavigate,NavLink,Outlet} from 'react-router-dom'
-import {History,Plus,Waypoints,LogOut,ArrowUpRight} from 'lucide-react'
+import {KeyRound,History,Plus,Waypoints,LogOut,ArrowUpRight} from 'lucide-react'
 import {api,endSession,cache,type Workflow} from '../services/api'
 import {Brand} from '../features/auth/Login'
 import {useState} from 'react'
@@ -9,6 +9,7 @@ export function Shell(){
  return <div className="shell"><aside className="nav"><Brand/>
  <NavLink to="/" end><Waypoints/>Workflows</NavLink>
  <NavLink to="/executions"><History/>Executions</NavLink>
+ <NavLink to="/credentials"><KeyRound/>Credentials</NavLink>
  <div className="mt-auto">{me.data?.display_name}</div>
  <button className="plain" onClick={()=>api('auth/logout','POST').then(endSession)}><LogOut/>Sign out</button></aside>
  <main className="content"><Outlet/></main></div>

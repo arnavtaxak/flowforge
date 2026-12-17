@@ -29,3 +29,7 @@ Read services/jobs.py and workers/tasks.py. Two workers may see one ID, but only
 ## 7 · Branches and network calls
 
 Trace test_branches in tests/test_processing.py. Topological order settles all parents before a merge. An inactive incoming edge contributes nothing. Zero active inputs skips a non-trigger. A merge returns a map keyed by active source IDs. Why would fetching a hostname again after checking DNS create a race?
+
+## 8 · Protected integrations
+
+Follow the picker in Editor.tsx to services/vault.py. The API encrypts a secret once. A worker scopes its lookup to the owner and provider before decryption. Hashing a webhook secret supports verification but cannot recover a Discord URL. Why must the encryption key be backed up separately?

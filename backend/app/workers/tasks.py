@@ -8,6 +8,7 @@ from app.engine.context.values import Context, Failure, redact
 from app.engine.graph.plan import validate
 from app.schemas.contracts import Graph
 from app.services.jobs import finish
+from app.services.vault import reveal
 
 queue = Celery("forge", broker=os.getenv("REDIS_URL", "redis://localhost:6379/0"))
 limit = int(os.getenv("RUN_TIMEOUT", "120"))
@@ -70,6 +71,7 @@ def run(id):
             context = Context(
                 id,
                 job.trigger_payload,
+                credential=lambda key, provider: reveal(owner, key, provider),
                 metadata={"owner": owner, "trigger_type": job.trigger_type},
             )
         execute(plan, context, lambda *args: record(id, *args))

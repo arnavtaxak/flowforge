@@ -31,3 +31,7 @@ Commit the snapshot and pending steps before enqueue. A conditional database upd
 ## 7 · Branches and network calls
 
 Pin the checked IP and preserve TLS hostname verification. Never follow redirects. Retry transient reads only. A failed node aborts the run.
+
+## 8 · Protected integrations
+
+Fernet protects credential values. Keep identifiers in graphs. The webhook requires a second random value in a header and activation rotates both values.

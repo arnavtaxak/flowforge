@@ -31,3 +31,7 @@ After f300ab6, added jobs service, executions routes, worker, history and script
 ## 7 · Branches and network calls
 
 After 9da84d8, added processing.py, transport.py and test_processing. 37 pytest passed. A real HTTPS GET inside Compose returned status 200 and todo ID 1. The transport requires public IPv4 and uncompressed responses.
+
+## 8 · Protected integrations
+
+After 02ae1d5, added vault service and UI, credential and trigger routes, action nodes and integration tests. 40 pytest and 3 Vitest passed plus lint/types. Provider responses mocked. No live messages or paid calls.

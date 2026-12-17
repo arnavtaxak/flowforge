@@ -3,6 +3,7 @@ import {BrowserRouter,Routes,Route,Navigate} from 'react-router-dom'
 import {QueryClientProvider} from '@tanstack/react-query'
 import {cache} from './services/api'
 import {Login} from './features/auth/Login'
+import {Vault} from './features/credentials/Vault'
 import {Runs} from './features/executions/Runs'
 import {Editor} from './features/editor/Editor'
 import {Shell,Home} from './pages/Home'
@@ -13,6 +14,7 @@ createRoot(document.getElementById("root")!).render(<QueryClientProvider client=
 <Route path="/login" element={<Login/>}/>
 <Route element={authenticated?<Shell/>:<Navigate to="/login"/>}>
 <Route path="executions/:id?" element={<Runs/>}/>
+<Route path="credentials" element={<Vault/>}/>
 <Route index element={<Home/>}/>
 </Route>
 <Route path="/editor/:id" element={authenticated?<Editor/>:<Navigate to="/login"/>}/>

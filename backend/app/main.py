@@ -47,3 +47,22 @@ async def invalid_graph(request, exc):
 from app.api.routes import executions  # noqa: E402
 
 app.include_router(executions.router, prefix=prefix)
+from app.api.routes import credentials  # noqa: E402
+
+app.include_router(credentials.router, prefix=prefix)
+from app.api.routes import triggers  # noqa: E402
+
+app.include_router(triggers.router, prefix=prefix)
+from fastapi.exceptions import RequestValidationError  # noqa: E402
+
+
+@app.exception_handler(RequestValidationError)
+async def bad_form(request, exc):
+    field = exc.errors()[0]["loc"]
+    return JSONResponse(
+        {
+            "detail": "Invalid request field "
+            + str(field[1] if len(field) > 1 else "body")
+        },
+        status_code=422,
+    )
