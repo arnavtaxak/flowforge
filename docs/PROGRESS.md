@@ -1,0 +1,5 @@
+# Verification log
+
+## 0 · Repository and plan
+
+Cloned public main at 0316cb4. Only README.md existed. No AGENTS.md. Git 2.55, Python 3.12, Node 24 and Docker Compose 5 available. Git Credential Manager lists the owner. GitHub CLI absent. Added the plan, architecture, API, study guide, decisions, license and Git exclusions. Check with git diff --check and git check-ignore .env. No runtime yet.
