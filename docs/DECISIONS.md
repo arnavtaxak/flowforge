@@ -43,3 +43,7 @@ Use PostgreSQL row locks with SKIP LOCKED in one small scheduler process. Schedu
 ## 10 · Security and browser verification
 
 Use a bounded request reader ahead of parsing. Local per-process rate buckets are simple but require a shared gateway when adding replicas. CI creates fresh disposable configuration.
+
+## Final verification
+
+Load the visual editor on demand so the sign-in route avoids the graph library bundle. Drafts must use renderable node types and unique IDs even before execution validation. Keep real public-network and clock-dependent checks in scripts/live_checks.py. CI uses the local worker and deterministic fixtures so a provider outage cannot fail the core build.

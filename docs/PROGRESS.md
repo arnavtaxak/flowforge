@@ -43,3 +43,19 @@ After 3dcf21d, added scheduler, template library, Settings and Compose scheduler
 ## 10 · Security and browser verification
 
 After b3646cd, added core/limits, Playwright journeys, workflow CI, UI improvements and a real editor screenshot. All six services healthy, 45 pytest, 4 Vitest, 2 Playwright passed. Ruff, ESLint, TypeScript and build passed. Local smoke returned 42. GitHub Actions verification and final guides follow.
+
+## Acceptance checks
+
+The [first CI run](https://github.com/arnavtaxak/flowforge/actions/runs/50041812934) passed on e16d3b5. Follow-up 76b1692 added draft and destination guards, lazy editor loading and scripts/live_checks.py. The [README](../README.md) contains the exact commands. Use git show --stat with any milestone ID for the file inventory.
+
+| Check | Local observation |
+|---|---|
+| Backend | 47 pytest passed, Ruff clean. One Starlette deprecation warning about the test client HTTP dependency. |
+| Frontend | 4 Vitest passed. ESLint, TypeScript and Vite build passed. |
+| Browser | 2 Playwright journeys passed in headless Chrome, including account creation, connection gestures, save, reload, real execution, output history, cycle rejection and credential validation. |
+| Compose | Six healthy containers. Alembic check reported no schema changes. The real worker returned numeric 42. |
+| Live integrations | Data Fetcher completed a public HTTPS GET. A webhook rejected a missing secret and passed an authenticated payload to the worker. A real scheduler tick completed once during the check. |
+| Provider tests | Discord and OpenAI used mocked responses. No user credentials, paid calls or messages. |
+| Limits | No hosted environment, failover exercise, production load test, OAuth, PDF extraction, parallel executor or streaming. See [deployment](DEPLOYMENT.md). |
+
+The repository is public with MIT approval. Follow the [Actions page](https://github.com/arnavtaxak/flowforge/actions/workflows/ci.yml) for the current revision.
