@@ -15,3 +15,7 @@ After 3caa1ce, added core/auth, schemas, accounts and workflows routers, auth an
 ## 3 · Visual editor
 
 After 3460c0e, added editor catalog, canvas, settings, Zustand store and editor test. npm run lint, tsc --noEmit and both Vitest tests passed. Server execution and full browser checks follow.
+
+## 4 · Graph validation
+
+After 5b97cb9, added graph/plan.py, nodes/config.py, versions router and service, test_graph.py. 16 pytest cases passed including cycles, bad handles and publishing. Runtime values still need resolution.

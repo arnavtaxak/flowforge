@@ -15,3 +15,7 @@ Use Argon2id for slow password checks. Random, high entropy session tokens need 
 ## 3 · Visual editor
 
 Persist domain fields only. Preserve node IDs across layout and label changes.
+
+## 4 · Graph validation
+
+Save incomplete drafts, validate on publish and again at execution. Serialize version numbering under a row lock.

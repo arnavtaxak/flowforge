@@ -32,3 +32,13 @@ app.include_router(accounts.router, prefix=prefix)
 from app.api.routes import workflows  # noqa: E402
 
 app.include_router(workflows.router, prefix=prefix)
+from app.api.routes import versions  # noqa: E402
+
+app.include_router(versions.router, prefix=prefix)
+from fastapi.responses import JSONResponse  # noqa: E402
+from app.engine.graph.plan import Invalid  # noqa: E402
+
+
+@app.exception_handler(Invalid)
+async def invalid_graph(request, exc):
+    return JSONResponse({"detail": str(exc)}, status_code=422)

@@ -13,3 +13,7 @@ Trace frontend/src/features/auth/Login through services/api to backend/app/api/r
 ## 3 · Visual editor
 
 Drag a block in features/editor/Editor.tsx. React Flow sends changes to stores/editor.ts. Zustand owns the in-memory draft. TanStack Query handles saved data. Why strip selection and measured widths from a snapshot?
+
+## 4 · Graph validation
+
+In graph/plan.py count unmet inputs. Queue every zero, remove one node, decrement each successor and enqueue new zeros. An empty queue with vertices left means a cycle. Each vertex enters once and each edge is visited once, O(V + E). Why separately track reachable IDs when disconnected sources can also enter the queue?
