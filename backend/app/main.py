@@ -42,3 +42,8 @@ from app.engine.graph.plan import Invalid  # noqa: E402
 @app.exception_handler(Invalid)
 async def invalid_graph(request, exc):
     return JSONResponse({"detail": str(exc)}, status_code=422)
+
+
+from app.api.routes import executions  # noqa: E402
+
+app.include_router(executions.router, prefix=prefix)

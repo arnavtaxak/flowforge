@@ -33,3 +33,12 @@ header{margin-bottom:32px}
 .row span,.empty{color:var(--muted);font-size:13px}
 .empty{padding:45px 0;text-align:center}
 @media(max-width:720px){.shell{display:block}.nav{flex-direction:row;overflow:auto;width:100%;padding:10px;white-space:nowrap}.nav .brand{margin:0}.nav div{display:none}.nav a,.nav button{flex-shrink:0}.content{padding:24px 14px}}
+.log{padding:14px 22px;border-top:1px solid var(--line);overflow:auto}
+.editor .log{max-height:32dvh}
+.log details{padding:10px 0;border-bottom:1px solid var(--line);font-size:13px}
+summary{cursor:pointer}
+pre{background:var(--soft);padding:10px;margin:7px 0;white-space:pre-wrap;overflow-wrap:anywhere;overflow:auto;max-height:320px;border-radius:7px}
+.status{font-size:11px;letter-spacing:.05em;padding:4px 7px;border-radius:5px;background:var(--soft)}
+.SUCCEEDED{color:#0d8054}.FAILED{color:#c63243}.RUNNING{color:#1168d7}.SKIPPED,.CANCELLED{color:#717d91}
+.blockNode:is(.SUCCEEDED,.FAILED,.RUNNING){border-color:currentColor}
+.blockNode.SKIPPED{opacity:.68}

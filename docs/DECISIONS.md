@@ -23,3 +23,7 @@ Save incomplete drafts, validate on publish and again at execution. Serialize ve
 ## 5 · Data flow
 
 Use synchronous node functions in Celery processes and resolve only declared dynamic fields. Credentials and trigger payloads stay literal.
+
+## 6 · Background runs
+
+Commit the snapshot and pending steps before enqueue. A conditional database update claims one queued ID. Cancellation is cooperative.

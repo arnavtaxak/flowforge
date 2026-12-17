@@ -1,3 +1,7 @@
+import {Log,useRun,type Step} from '../executions/Runs'
+import {createContext,useContext} from 'react'
+import {Play} from 'lucide-react'
+const Steps=createContext<Step[]>([])
 import {useEffect,useState} from 'react'
 import {useQuery} from '@tanstack/react-query'
 import {Link,useParams} from 'react-router-dom'
@@ -11,11 +15,12 @@ import './editor.css'
 
 function Card({type,id,data}:NodeProps){
  const spec=catalog[type], selected=useEditor(s=>s.selected===id)
+ const state=useContext(Steps).filter(n=>n.node_id===id).at(-1)?.status
  const Icon=spec.icon
- return <div className={'blockNode '+(selected?'chosen':'')}>
+ return <div className={'blockNode '+(selected?'chosen':'')+' '+(state??'')}>
  {spec.group!=='Triggers'&&<Handle type="target" position={Position.Left}/>}
  <i style={{color:spec.color,background:spec.color+'15'}}><Icon/></i>
- <div className="min-w-0"><b>{String(data.label)}</b><small>{spec.label}</small></div>
+ <div className="min-w-0"><b>{String(data.label)}</b><small>{state??spec.label}</small></div>
  {type==='condition'?['true','false'].map((port,i)=><Handle key={port} id={port} type="source" position={Position.Right} style={{top:i?'73%':'27%'}}><small>{port}</small></Handle>):<Handle type="source" position={Position.Right}/>}
  </div>
 }
@@ -31,6 +36,7 @@ function Palette(){
 const choices:Record<string,string[]>={method:['GET','POST','PUT','PATCH','DELETE'],operator:['eq','ne','gt','gte','lt','lte','contains','exists']}
 function Settings(){
  const s=useEditor(),node=s.nodes.find(n=>n.id===s.selected)
+ const step=useContext(Steps).filter(n=>n.node_id===node?.id).at(-1)
  const {deleteElements}=useReactFlow()
  if(!node)return <aside className="settings"><h2>Inspector</h2><div className="empty">Select a node to edit its settings.</div></aside>
  const {data,id,type}=node
@@ -49,11 +55,14 @@ function Settings(){
  <input value={String(config[k])} onChange={e=>change(e.target.value)}/>}</label>
  })}
  {catalog[type].group!=='Triggers'&&<><h3>Input variables</h3><p>Copy a path and add a field, like input.name.</p>{variables.map(v=><button className="variable" key={v} onClick={()=>navigator.clipboard.writeText('{{ '+v+' }}')}>{'{{ '+v+' }}'}</button>)}</>}
+ {step&&<><h3>Output preview</h3><pre>{JSON.stringify(step.output_data,null,2)}</pre></>}
  </aside>
 }
 type Detail={id:string,name:string,draft_definition:Graph,is_active:boolean}
 function Workspace({flow}:{flow:Detail}){
  const s=useEditor(),{screenToFlowPosition,fitView}=useReactFlow()
+ const [job,setJob]=useState<string>()
+ const {steps}=useRun(job)
  const [name,rename]=useState(flow.name),[message,notify]=useState(''),[busy,setBusy]=useState(false)
  const [left,toggleLeft]=useState(innerWidth>800),[right,toggleRight]=useState(innerWidth>960)
  useEffect(()=>{useEditor.getState().load(flow.draft_definition);setTimeout(()=>fitView({maxZoom:1}),100)},[flow.id,fitView])
@@ -72,9 +81,10 @@ function Workspace({flow}:{flow:Detail}){
  <div className="bar"><Link aria-label="Back to workflows" to="/"><ArrowLeft/></Link><Waypoints className="text-violet-600"/>
  <input aria-label="Workflow name" value={name} onChange={e=>{rename(e.target.value);useEditor.setState({dirty:true})}}/>
  <small>{s.dirty?'Unsaved':'Saved'}</small><div className="grow"/>
- <button disabled={busy} onClick={save}><Save/>Save</button></div>
+ <button disabled={busy} onClick={save}><Save/>Save</button>
+ <button className="primary" disabled={busy} onClick={async()=>{if(await save()){try{setJob((await api<{id:string}>('workflows/'+flow.id+'/execute','POST')).id)}catch(e){notify((e as Error).message)}}}}><Play/>Test run</button></div>
  {message&&<div role="alert">{message}</div>}
- <div className="studio">{left&&<Palette/>}
+ <Steps.Provider value={steps??[]}><div className="studio">{left&&<Palette/>}
  <div className="canvas" onDragOver={e=>e.preventDefault()} onDrop={e=>{e.preventDefault();const type=e.dataTransfer.getData('application/forge');if(catalog[type])s.add(type,screenToFlowPosition({x:e.clientX-90,y:e.clientY-35}))}}>
  <ReactFlow nodes={s.nodes} edges={s.edges} onNodesChange={s.changeNodes} onEdgesChange={s.changeEdges} onConnect={s.connect} nodeTypes={nodeTypes} onNodeClick={(_,n)=>{useEditor.setState({selected:n.id});toggleRight(true)}} onPaneClick={()=>useEditor.setState({selected:undefined})} snapToGrid snapGrid={[10,10]} minZoom={0.15} fitView>
  <Background gap={20} size={1.3} color="#bdc4d3"/><Controls/><MiniMap pannable zoomable nodeColor={n=>catalog[n.type!]?.color}/>
@@ -83,6 +93,8 @@ function Workspace({flow}:{flow:Detail}){
  <button aria-label="Toggle library" className="absolute top-3 left-3" onClick={()=>toggleLeft(!left)}><PanelLeft/></button>
  <button aria-label="Toggle inspector" className="absolute top-3 right-3" onClick={()=>toggleRight(!right)}><PanelRight/></button>
  </div>{right&&<Settings/>}</div>
+ </Steps.Provider>
+ {job&&<Log id={job} close={()=>setJob(undefined)}/>}
  </main>
 }
 export function Editor(){

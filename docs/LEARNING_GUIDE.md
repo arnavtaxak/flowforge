@@ -21,3 +21,7 @@ In graph/plan.py count unmet inputs. Queue every zero, remove one node, decremen
 ## 5 · Data flow
 
 Read Context.lookup in engine/context/values.py. It walks JSON keys and list indexes only. A standalone token can carry an object. Surrounding text requires scalar values. In executor/run.py, a registry replaces a growing switch statement. Why should an input containing braces never be evaluated a second time?
+
+## 6 · Background runs
+
+Read services/jobs.py and workers/tasks.py. Two workers may see one ID, but only one UPDATE can change QUEUED to RUNNING. A transaction commits before each network call. features/executions/Runs polls persisted state. Why can a worker crash after a message is sent but before recording success?

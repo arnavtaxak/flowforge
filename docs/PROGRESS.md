@@ -23,3 +23,7 @@ After 5b97cb9, added graph/plan.py, nodes/config.py, versions router and service
 ## 5 · Data flow
 
 After 88fb627, added engine/context, registry, executor and basic nodes. 24 pytest cases passed. test_engine checks typed mapping, missing references, invalid expressions and failed steps. Runs are still in-process.
+
+## 6 · Background runs
+
+After f300ab6, added jobs service, executions routes, worker, history and scripts/smoke.py. 25 pytest and 3 Vitest cases passed, lint and types passed. Compose smoke returned numeric 42 from Output. Hard crash cleanup follows with scheduling.
