@@ -66,3 +66,8 @@ async def bad_form(request, exc):
         },
         status_code=422,
     )
+
+
+from app.api.routes import templates  # noqa: E402
+
+app.include_router(templates.router, prefix=prefix)

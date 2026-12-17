@@ -9,12 +9,16 @@ import {Editor} from './features/editor/Editor'
 import {Shell,Home} from './pages/Home'
 import '@fontsource-variable/inter'
 import './style.css'
+import {Templates,Preferences} from './pages/Library'
+document.documentElement.dataset.theme=localStorage.getItem('theme')||'light'
 const authenticated=!!sessionStorage.getItem('session')
 createRoot(document.getElementById("root")!).render(<QueryClientProvider client={cache}><BrowserRouter><Routes>
 <Route path="/login" element={<Login/>}/>
 <Route element={authenticated?<Shell/>:<Navigate to="/login"/>}>
 <Route path="executions/:id?" element={<Runs/>}/>
 <Route path="credentials" element={<Vault/>}/>
+<Route path="templates" element={<Templates/>}/>
+<Route path="settings" element={<Preferences/>}/>
 <Route index element={<Home/>}/>
 </Route>
 <Route path="/editor/:id" element={authenticated?<Editor/>:<Navigate to="/login"/>}/>

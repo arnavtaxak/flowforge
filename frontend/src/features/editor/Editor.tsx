@@ -94,7 +94,7 @@ function Workspace({flow}:{flow:Detail}){
  }}><span className={'size-2 rounded-full '+(active?'bg-emerald-500':'bg-gray-400')}/>{active?'Deactivate':'Activate'}</button>
  <button disabled={busy} onClick={save}><Save/>Save</button>
  <button className="primary" disabled={busy} onClick={async()=>{if(await save()){try{setJob((await api<{id:string}>('workflows/'+flow.id+'/execute','POST')).id)}catch(e){notify((e as Error).message)}}}}><Play/>Test run</button></div>
- {hook&&<section className="p-4"><h2>Copy these details now</h2>Send JSON using POST with this header. Deactivate and activate again to rotate both values.<pre>{location.origin+hook.path+'\\nX-FlowForge-Secret: '+hook.secret}</pre><button onClick={()=>showHook(undefined)}>Dismiss</button></section>}
+ {hook&&<section className="p-4"><h2>Copy these details now</h2>Send JSON using POST with this header. Deactivate and activate again to rotate both values.<pre>{location.origin+hook.path+'\nX-FlowForge-Secret: '+hook.secret}</pre><button onClick={()=>showHook(undefined)}>Dismiss</button></section>}
  {message&&<div role="alert">{message}</div>}
  <Steps.Provider value={steps??[]}><div className="studio">{left&&<Palette/>}
  <div className="canvas" onDragOver={e=>e.preventDefault()} onDrop={e=>{e.preventDefault();const type=e.dataTransfer.getData('application/forge');if(catalog[type])s.add(type,screenToFlowPosition({x:e.clientX-90,y:e.clientY-35}))}}>

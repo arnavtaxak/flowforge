@@ -42,3 +42,11 @@ pre{background:var(--soft);padding:10px;margin:7px 0;white-space:pre-wrap;overfl
 .SUCCEEDED{color:#0d8054}.FAILED{color:#c63243}.RUNNING{color:#1168d7}.SKIPPED,.CANCELLED{color:#717d91}
 .blockNode:is(.SUCCEEDED,.FAILED,.RUNNING){border-color:currentColor}
 .blockNode.SKIPPED{opacity:.68}
+:root[data-theme=dark]{color-scheme:dark;--paper:#1c2030;--soft:#131724;--muted:#abb5ca;--line:#373e51;--accent:#a699ff;color:#e6ebfa}
+[data-theme=dark] .canvas{background:#141925}
+[data-theme=dark] .primary{background:#5b43c9}
+[data-theme=dark] .hint h2{color:#eee}
+[data-theme=dark] .react-flow__controls{color:#111}
+[data-theme=dark] .SUCCEEDED{color:#6cdbad}
+[data-theme=dark] .FAILED,[data-theme=dark] [role=alert]{color:#ff8798}
+[data-theme=dark] .RUNNING{color:#74c3ff}

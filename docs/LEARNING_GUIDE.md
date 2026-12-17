@@ -33,3 +33,7 @@ Trace test_branches in tests/test_processing.py. Topological order settles all p
 ## 8 · Protected integrations
 
 Follow the picker in Editor.tsx to services/vault.py. The API encrypts a secret once. A worker scopes its lookup to the owner and provider before decryption. Hashing a webhook secret supports verification but cannot recover a Discord URL. Why must the encryption key be backed up separately?
+
+## 9 · Scheduling and templates
+
+In workers/scheduler.py find tick. One transaction advances the next occurrence and inserts a job. A concurrent scanner skips the locked row. A second scan sees a future time. Compare catch-up versus coalescing after downtime. Why could a repeated local clock time matter?

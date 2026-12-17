@@ -35,3 +35,7 @@ After 9da84d8, added processing.py, transport.py and test_processing. 37 pytest 
 ## 8 · Protected integrations
 
 After 02ae1d5, added vault service and UI, credential and trigger routes, action nodes and integration tests. 40 pytest and 3 Vitest passed plus lint/types. Provider responses mocked. No live messages or paid calls.
+
+## 9 · Scheduling and templates
+
+After 3dcf21d, added scheduler, template library, Settings and Compose scheduler service. 42 pytest, 3 Vitest, lint and types passed. Two scans consumed one due slot and copies were independent. Missed intervals coalesce.

@@ -35,3 +35,7 @@ Pin the checked IP and preserve TLS hostname verification. Never follow redirect
 ## 8 · Protected integrations
 
 Fernet protects credential values. Keep identifiers in graphs. The webhook requires a second random value in a header and activation rotates both values.
+
+## 9 · Scheduling and templates
+
+Use PostgreSQL row locks with SKIP LOCKED in one small scheduler process. Schedule in the requested local time and store UTC instants.

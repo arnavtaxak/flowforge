@@ -1,6 +1,7 @@
 from app.engine.registry.base import register
 
 
+@register("schedule_trigger", "Schedule", "Triggers", "Scheduled time")
 @register("manual_trigger", "Manual trigger", "Triggers", "Trigger payload")
 def trigger(context, config):
     return context.trigger

@@ -5,7 +5,8 @@ from app.core.auth import Flow, DB, digest
 from app.models.entities import Schedule, Webhook, Workflow, Version
 from app.services.versions import publish, check
 from app.services.jobs import prepare, submit
-from app.engine.graph.plan import Invalid
+from app.workers.scheduler import next_run
+from app.models.entities import now
 
 router = APIRouter()
 
@@ -46,7 +47,15 @@ def activate(flow: Flow, db: DB):
         )
         result.update(path="/api/v1/webhooks/" + token, secret=secret)
     elif root.type == "schedule_trigger":
-        raise Invalid("Scheduler unavailable.")
+        config = root.data.config
+        db.add(
+            Schedule(
+                workflow_id=flow.id,
+                schedule_expression=config["cron"],
+                timezone=config["timezone"],
+                next_run_at=next_run(config["cron"], config["timezone"], now()),
+            )
+        )
     db.commit()
     return result
 
