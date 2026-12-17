@@ -1,7 +1,8 @@
 from sqlalchemy import func
+
+from app.engine.graph.plan import validate
 from app.models.entities import Version
 from app.schemas.contracts import Graph
-from app.engine.graph.plan import validate
 
 
 def check(flow):

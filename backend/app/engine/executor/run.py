@@ -1,7 +1,10 @@
-import os, time
+import os
+import time
+
 from pydantic import ValidationError
-from app.engine.nodes import basic, processing, actions  # noqa: F401
+
 from app.engine.context.values import Context, Failure, Transient, bounded
+from app.engine.nodes import actions, basic, processing  # noqa: F401
 from app.engine.registry.base import registry
 
 
@@ -23,6 +26,7 @@ def execute(plan, context: Context, record=lambda *args: None):
             context.current = next(iter(sources.values()))
         else:
             context.current = sources
+        bounded(context.current)
         spec = registry.get(node.type)
         for attempt in range(1, (spec.attempts if spec else 1) + 1):
             record(node, attempt, "RUNNING", context.current, None, None)
@@ -36,7 +40,6 @@ def execute(plan, context: Context, record=lambda *args: None):
                 )
                 if context.timeout <= 0:
                     raise Failure("Execution timed out.")
-                bounded(context.current)
                 config = dict(node.data.config)
                 for key in spec.dynamic:
                     if key in config:

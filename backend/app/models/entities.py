@@ -1,17 +1,19 @@
 from datetime import datetime, timezone
 from uuid import uuid4
+
 from sqlalchemy import (
-    Column,
-    String,
-    DateTime,
-    Integer,
-    Boolean,
-    ForeignKey,
-    UniqueConstraint,
     JSON,
+    Boolean,
+    Column,
+    DateTime,
+    ForeignKey,
+    Integer,
+    String,
     Text,
+    UniqueConstraint,
 )
 from sqlalchemy.dialects.postgresql import JSONB
+
 from app.db.session import Base
 
 

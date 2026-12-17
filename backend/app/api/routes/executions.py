@@ -1,9 +1,11 @@
 from typing import Annotated
+
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import JsonValue
-from app.core.auth import Flow, DB, Owner
+
+from app.core.auth import DB, Flow, Owner
 from app.models.entities import Execution, Step
-from app.services.jobs import prepare, submit, history, finish
+from app.services.jobs import finish, history, prepare, submit
 
 router = APIRouter()
 

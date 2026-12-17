@@ -1,5 +1,6 @@
 from fastapi import APIRouter
-from app.core.auth import DB, Owner, Flow
+
+from app.core.auth import DB, Flow, Owner
 from app.models.entities import Workflow
 from app.schemas.contracts import CreateFlow, PatchFlow, WorkflowView
 

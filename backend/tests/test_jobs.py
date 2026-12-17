@@ -1,8 +1,9 @@
 from test_accounts import signup
 from test_engine import simple
-from app.workers.tasks import run
-from app.models.entities import Execution
+
 from app.db.session import Session
+from app.models.entities import Execution
+from app.workers.tasks import run
 
 
 def test_queue(client, monkeypatch):

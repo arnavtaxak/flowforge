@@ -1,6 +1,7 @@
 from fastapi import APIRouter
+
+from app.core.auth import DB, Flow
 from app.models.entities import Version
-from app.core.auth import Flow, DB
 from app.services.versions import check, publish
 
 router = APIRouter(prefix="/workflows/{id}")

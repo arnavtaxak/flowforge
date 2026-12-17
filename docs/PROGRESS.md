@@ -39,3 +39,7 @@ After 02ae1d5, added vault service and UI, credential and trigger routes, action
 ## 9 · Scheduling and templates
 
 After 3dcf21d, added scheduler, template library, Settings and Compose scheduler service. 42 pytest, 3 Vitest, lint and types passed. Two scans consumed one due slot and copies were independent. Missed intervals coalesce.
+
+## 10 · Security and browser verification
+
+After b3646cd, added core/limits, Playwright journeys, workflow CI, UI improvements and a real editor screenshot. All six services healthy, 45 pytest, 4 Vitest, 2 Playwright passed. Ruff, ESLint, TypeScript and build passed. Local smoke returned 42. GitHub Actions verification and final guides follow.

@@ -1,8 +1,10 @@
 import hashlib
 from typing import Annotated
+
 from fastapi import Depends, HTTPException
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from sqlalchemy.orm import Session
+
 from app.db.session import database
 from app.models.entities import Login, User, Workflow, now
 

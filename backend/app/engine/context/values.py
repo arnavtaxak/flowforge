@@ -1,5 +1,6 @@
+import json
+import re
 from dataclasses import dataclass, field
-import json, re
 from typing import Any, Callable
 
 
@@ -25,8 +26,11 @@ SENSITIVE = re.compile(
 
 
 def bounded(value):
-    if len(json.dumps(value, allow_nan=False).encode()) > MAX_BYTES:
-        raise Failure("Payload exceeds 128 KiB.")
+    size = 0
+    for chunk in json.JSONEncoder(allow_nan=False).iterencode(value):
+        size += len(chunk)
+        if size > MAX_BYTES:
+            raise Failure("Payload exceeds 128 KiB.")
     return value
 
 

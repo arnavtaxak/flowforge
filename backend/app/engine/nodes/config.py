@@ -1,8 +1,10 @@
 from typing import Literal
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
+
 from croniter import croniter
-from pydantic import JsonValue, field_validator, Field
-from app.schemas.contracts import Strict, Name
+from pydantic import Field, JsonValue, field_validator
+
+from app.schemas.contracts import Name, Strict
 
 
 class Manual(Strict):

@@ -1,9 +1,11 @@
+import os
 from collections import deque
 from dataclasses import dataclass
-import os
+
 from pydantic import ValidationError
+
 from app.engine.nodes.config import schemas
-from app.schemas.contracts import Graph, Edge, Node
+from app.schemas.contracts import Edge, Graph, Node
 
 
 class Invalid(ValueError):
@@ -30,6 +32,8 @@ def validate(graph: Graph) -> Plan:
             schemas[n.type].model_validate(n.data.config)
         except ValidationError as error:
             problem = error.errors(include_input=False)[0]
+            if "credential_id" in problem["loc"]:
+                raise Invalid(f"Select a credential for {n.data.label}.")
             raise Invalid(
                 f"Node {n.id} needs valid {'.'.join(map(str, problem['loc']))}."
             )

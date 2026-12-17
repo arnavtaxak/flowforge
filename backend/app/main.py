@@ -1,8 +1,23 @@
 import os
+
 from fastapi import FastAPI, HTTPException
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
 from redis import Redis
 from sqlalchemy import text
+
+from app.api.routes import (
+    accounts,
+    credentials,
+    executions,
+    templates,
+    triggers,
+    versions,
+    workflows,
+)
+from app.core.limits import Limits
 from app.db.session import engine
+from app.engine.graph.plan import Invalid
 
 app = FastAPI(title="FlowForge", version="1.0")
 prefix = "/api/v1"
@@ -26,48 +41,26 @@ def ready():
     return {"status": "ready"}
 
 
-from app.api.routes import accounts  # noqa: E402
-
-app.include_router(accounts.router, prefix=prefix)
-from app.api.routes import workflows  # noqa: E402
-
-app.include_router(workflows.router, prefix=prefix)
-from app.api.routes import versions  # noqa: E402
-
-app.include_router(versions.router, prefix=prefix)
-from fastapi.responses import JSONResponse  # noqa: E402
-from app.engine.graph.plan import Invalid  # noqa: E402
-
-
 @app.exception_handler(Invalid)
 async def invalid_graph(request, exc):
     return JSONResponse({"detail": str(exc)}, status_code=422)
 
 
-from app.api.routes import executions  # noqa: E402
-
-app.include_router(executions.router, prefix=prefix)
-from app.api.routes import credentials  # noqa: E402
-
-app.include_router(credentials.router, prefix=prefix)
-from app.api.routes import triggers  # noqa: E402
-
-app.include_router(triggers.router, prefix=prefix)
-from fastapi.exceptions import RequestValidationError  # noqa: E402
-
-
 @app.exception_handler(RequestValidationError)
 async def bad_form(request, exc):
-    field = exc.errors()[0]["loc"]
     return JSONResponse(
-        {
-            "detail": "Invalid request field "
-            + str(field[1] if len(field) > 1 else "body")
-        },
-        status_code=422,
+        {"detail": "Invalid request. Check the submitted fields."}, status_code=422
     )
 
 
-from app.api.routes import templates  # noqa: E402
-
-app.include_router(templates.router, prefix=prefix)
+app.add_middleware(Limits)
+for module in (
+    accounts,
+    workflows,
+    versions,
+    executions,
+    credentials,
+    triggers,
+    templates,
+):
+    app.include_router(module.router, prefix=prefix)

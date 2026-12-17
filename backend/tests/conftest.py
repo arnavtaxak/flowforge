@@ -1,9 +1,10 @@
 import os
 from pathlib import Path
 from tempfile import TemporaryDirectory
+
 import pytest
-from fastapi.testclient import TestClient
 from cryptography.fernet import Fernet
+from fastapi.testclient import TestClient
 
 scratch = TemporaryDirectory()
 os.environ.update(
@@ -11,8 +12,8 @@ os.environ.update(
     FERNET_KEY=Fernet.generate_key().decode(),
     TESTING="1",
 )
-from app.main import app  # noqa: E402
 from app.db.session import Base, engine  # noqa: E402
+from app.main import app  # noqa: E402
 
 
 @pytest.fixture

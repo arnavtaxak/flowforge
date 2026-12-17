@@ -1,9 +1,12 @@
-import os, re
+import os
+import re
+
 from cryptography.fernet import Fernet, InvalidToken
+
 from app.db.session import Session
-from app.models.entities import Credential
 from app.engine.context.values import Failure
 from app.engine.graph.plan import Invalid
+from app.models.entities import Credential
 
 
 def cipher():

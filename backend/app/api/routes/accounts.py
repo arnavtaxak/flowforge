@@ -1,12 +1,14 @@
-from datetime import timedelta
 import secrets
+from datetime import timedelta
+
 from argon2 import PasswordHasher
 from argon2.exceptions import VerificationError
 from fastapi import APIRouter, HTTPException
 from sqlalchemy.exc import IntegrityError
-from app.core.auth import DB, Owner, Bearer, digest
+
+from app.core.auth import DB, Bearer, Owner, digest
 from app.models.entities import Login, User, now
-from app.schemas.contracts import Register, SignIn, Profile
+from app.schemas.contracts import Profile, Register, SignIn
 
 router = APIRouter(prefix="/auth")
 hasher = PasswordHasher()

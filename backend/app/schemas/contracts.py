@@ -1,13 +1,17 @@
+from datetime import datetime
 from typing import Annotated, Literal
+
 from pydantic import (
     BaseModel,
     ConfigDict,
-    Field,
     EmailStr,
+    Field,
     JsonValue,
     StringConstraints,
+    field_validator,
 )
-from datetime import datetime
+
+from app.engine.context.values import redact
 
 
 class Strict(BaseModel):
@@ -60,6 +64,18 @@ class Edge(Strict):
 
 
 class Graph(Strict):
+    @field_validator("nodes")
+    @classmethod
+    def protect_config(cls, nodes):
+        for node in nodes:
+            config = node.data.config
+            if (
+                redact(config) != config
+                or "discord.com/api/webhooks/" in str(config).lower()
+            ):
+                raise ValueError("Keep secrets in Credentials.")
+        return nodes
+
     schemaVersion: Literal[1]
     nodes: list[Node] = Field(max_length=500)
     edges: list[Edge] = Field(max_length=2000)

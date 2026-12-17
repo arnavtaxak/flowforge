@@ -1,10 +1,12 @@
 from datetime import timedelta
-from app.workers.scheduler import tick, cleanup
-from app.workers.tasks import run
-from app.db.session import Session
-from app.models.entities import now, Schedule, Execution
-from test_graph import node, graph
+
 from test_accounts import signup
+from test_graph import graph, node
+
+from app.db.session import Session
+from app.models.entities import Execution, Schedule, now
+from app.workers.scheduler import cleanup, tick
+from app.workers.tasks import run
 
 
 def test_schedule(client, monkeypatch):

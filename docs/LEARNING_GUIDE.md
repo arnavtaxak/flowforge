@@ -37,3 +37,7 @@ Follow the picker in Editor.tsx to services/vault.py. The API encrypts a secret 
 ## 9 · Scheduling and templates
 
 In workers/scheduler.py find tick. One transaction advances the next occurrence and inserts a job. A concurrent scanner skips the locked row. A second scan sees a future time. Compare catch-up versus coalescing after downtime. Why could a repeated local clock time matter?
+
+## 10 · Security and browser verification
+
+Compare tests/test_jobs.py with frontend/e2e/workflow.spec.ts. The first controls task delivery and checks duplicate claims. Playwright uses the real API, broker and worker. What failures can only the full-stack test catch?

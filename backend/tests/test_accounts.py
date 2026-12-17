@@ -1,5 +1,5 @@
-from app.models.entities import Login, now
 from app.db.session import Session
+from app.models.entities import Login, now
 
 
 def signup(client, name="student"):

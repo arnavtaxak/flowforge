@@ -1,9 +1,11 @@
 from typing import Literal
+
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
-from app.schemas.contracts import Strict, Name
-from app.core.auth import Owner, DB
+
+from app.core.auth import DB, Owner
 from app.models.entities import Credential
+from app.schemas.contracts import Name, Strict
 from app.services.vault import encrypt
 
 router = APIRouter(prefix="/credentials")

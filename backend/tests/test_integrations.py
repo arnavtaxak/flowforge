@@ -1,12 +1,13 @@
 import pytest
-from app.models.entities import Credential
-from app.db.session import Session
-from app.engine.context.values import Failure, Context
-from app.services.vault import reveal
-from app.engine.nodes import actions, config
-from app.workers.tasks import run
-from test_graph import graph, node
 from test_accounts import signup
+from test_graph import graph, node
+
+from app.db.session import Session
+from app.engine.context.values import Context, Failure
+from app.engine.nodes import actions, config
+from app.models.entities import Credential
+from app.services.vault import reveal
+from app.workers.tasks import run
 
 
 def test_vault(client):

@@ -1,7 +1,8 @@
 import pytest
-from app.schemas.contracts import Graph
-from app.engine.graph.plan import validate, Invalid
 from test_accounts import signup
+
+from app.engine.graph.plan import Invalid, validate
+from app.schemas.contracts import Graph
 
 
 def node(id, kind="output", **config):

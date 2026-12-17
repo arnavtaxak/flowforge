@@ -1,11 +1,13 @@
 import socket
+
 import pytest
 from test_graph import graph, node
-from app.engine.graph.plan import validate
-from app.schemas.contracts import Graph
-from app.engine.executor.run import execute
+
 from app.engine.context.values import Context, Failure, Transient
+from app.engine.executor.run import execute
+from app.engine.graph.plan import validate
 from app.integrations.transport import request
+from app.schemas.contracts import Graph
 
 
 @pytest.mark.parametrize("value,active,inactive", [(4, "x", "b"), (1, "b", "x")])

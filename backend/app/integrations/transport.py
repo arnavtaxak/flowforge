@@ -1,9 +1,11 @@
 import ipaddress
 import json
 import socket
-from urllib.parse import urlsplit, urlencode
+from urllib.parse import urlencode, urlsplit
+
 import urllib3
-from app.engine.context.values import Failure, Transient, MAX_BYTES
+
+from app.engine.context.values import MAX_BYTES, Failure, Transient
 
 
 def public_address(host, port):

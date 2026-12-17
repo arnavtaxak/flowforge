@@ -1,9 +1,10 @@
 import pytest
+from test_graph import graph, node
+
 from app.engine.context.values import Context, Failure
 from app.engine.executor.run import execute
 from app.engine.graph.plan import validate
 from app.schemas.contracts import Graph
-from test_graph import graph, node
 
 
 def simple():

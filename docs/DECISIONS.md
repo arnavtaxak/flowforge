@@ -39,3 +39,7 @@ Fernet protects credential values. Keep identifiers in graphs. The webhook requi
 ## 9 · Scheduling and templates
 
 Use PostgreSQL row locks with SKIP LOCKED in one small scheduler process. Schedule in the requested local time and store UTC instants.
+
+## 10 · Security and browser verification
+
+Use a bounded request reader ahead of parsing. Local per-process rate buckets are simple but require a shared gateway when adding replicas. CI creates fresh disposable configuration.
