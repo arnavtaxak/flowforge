@@ -3,3 +3,7 @@
 - One Python application serves two processes. This keeps validation consistent and lets slow integrations run outside the API process.
 - JSONB preserves a complete graph in one transaction. Relational rows make owner checks and execution history easy to query.
 - Use bearer sessions and a same-origin proxy. A server-side session row supports immediate revocation.
+
+## 1 · Foundation
+
+Add the active-version foreign key after both tables exist. Keep PostgreSQL and Redis internal to Compose.

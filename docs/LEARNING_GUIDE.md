@@ -1,3 +1,7 @@
 # Study path
 
 Start with a manual trigger, transform and output. Trace a value from the editor to the API, database, worker and back. Try predicting what happens if you edit the graph while the job waits.
+
+## 1 · Foundation
+
+A migration is a versioned schema change. Compare backend/app/models/entities.py with migrations/versions. Alembic orders tables before foreign keys. A health check asks whether Python responds. Readiness also checks the database and broker. Why would a healthy process be unready?
