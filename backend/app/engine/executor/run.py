@@ -1,6 +1,6 @@
 import os, time
 from pydantic import ValidationError
-from app.engine.nodes import basic  # noqa: F401
+from app.engine.nodes import basic, processing  # noqa: F401
 from app.engine.context.values import Context, Failure, Transient, bounded
 from app.engine.registry.base import registry
 

@@ -27,3 +27,7 @@ After 88fb627, added engine/context, registry, executor and basic nodes. 24 pyte
 ## 6 · Background runs
 
 After f300ab6, added jobs service, executions routes, worker, history and scripts/smoke.py. 25 pytest and 3 Vitest cases passed, lint and types passed. Compose smoke returned numeric 42 from Output. Hard crash cleanup follows with scheduling.
+
+## 7 · Branches and network calls
+
+After 9da84d8, added processing.py, transport.py and test_processing. 37 pytest passed. A real HTTPS GET inside Compose returned status 200 and todo ID 1. The transport requires public IPv4 and uncompressed responses.

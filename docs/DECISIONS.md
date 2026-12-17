@@ -27,3 +27,7 @@ Use synchronous node functions in Celery processes and resolve only declared dyn
 ## 6 · Background runs
 
 Commit the snapshot and pending steps before enqueue. A conditional database update claims one queued ID. Cancellation is cooperative.
+
+## 7 · Branches and network calls
+
+Pin the checked IP and preserve TLS hostname verification. Never follow redirects. Retry transient reads only. A failed node aborts the run.

@@ -25,3 +25,7 @@ Read Context.lookup in engine/context/values.py. It walks JSON keys and list ind
 ## 6 · Background runs
 
 Read services/jobs.py and workers/tasks.py. Two workers may see one ID, but only one UPDATE can change QUEUED to RUNNING. A transaction commits before each network call. features/executions/Runs polls persisted state. Why can a worker crash after a message is sent but before recording success?
+
+## 7 · Branches and network calls
+
+Trace test_branches in tests/test_processing.py. Topological order settles all parents before a merge. An inactive incoming edge contributes nothing. Zero active inputs skips a non-trigger. A merge returns a map keyed by active source IDs. Why would fetching a hostname again after checking DNS create a race?
